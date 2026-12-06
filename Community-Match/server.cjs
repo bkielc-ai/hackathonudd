@@ -218,7 +218,7 @@ async function api(req,res,url) {
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.ico':'image/x-icon'};
 const server=http.createServer(async(req,res)=>{
   try{
-    if(!/^((127\.0\.0\.1)|(localhost))(:\d+)?$/.test(req.headers.host||''))fail(403,'El servidor acepta conexiones locales.');
+    if(!process.env.VERCEL && !/^((127\.0\.0\.1)|(localhost))(:\d+)?$/.test(req.headers.host||''))fail(403,'El servidor acepta conexiones locales.');
     const url=new URL(req.url,'http://127.0.0.1');
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','same-origin');

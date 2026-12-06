@@ -1,0 +1,7 @@
+{
+  "name": "community-match",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs"
+  }
+}
