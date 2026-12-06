@@ -42,7 +42,8 @@ if database_url:
     if host not in {"", "localhost", "127.0.0.1", "::1"}:
         db.setdefault("sslmode", "verify-full")
         if db["sslmode"] == "verify-full":
-            db.setdefault("sslrootcert", "system")
+            supabase_ca = BASE_DIR / "community_match" / "certs" / "supabase-root-2021.crt"
+            db.setdefault("sslrootcert", str(supabase_ca) if host.endswith(".pooler.supabase.com") else "system")
     db.setdefault("connect_timeout", "5")
     DATABASES = {"default": {
         "ENGINE": "django.db.backends.postgresql",

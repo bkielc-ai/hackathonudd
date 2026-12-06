@@ -32,4 +32,6 @@ Las ubicaciones e indicadores del prototipo sirven para mostrar el método. La i
 
 Vercel ejecuta el proyecto Django. Configura `DJANGO_SECRET_KEY` y `CM_DATABASE_URL` como variables privadas del servidor. Para Supabase utiliza el **Transaction pooler**, con TLS `verify-full` y el rol de la aplicación. La API usa la tabla privada `community_match.app_state` que ya contiene los datos y sesiones del proyecto. Las migraciones de Supabase están en `supabase/migrations/`. Ejecuta `python manage.py migrate` para preparar SQLite en el equipo. En Vercel, Django lee la base de Supabase existente.
 
+El pooler usa el certificado raíz de Supabase incluido en el proyecto. La cadena de conexión puede indicar otro certificado mediante `sslrootcert`. [Certificado oficial de Supabase](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt)
+
 La API acepta solicitudes JSON. Las escrituras incluyen la protección CSRF de Django y la sesión se transmite en una cookie HTTP-only. Para verificar los flujos localmente, ejecuta `python manage.py test`.
