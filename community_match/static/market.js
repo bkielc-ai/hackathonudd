@@ -1,9 +1,5 @@
 (() => {
 'use strict';
-const sheet = document.createElement('link');
-sheet.rel = 'stylesheet';
-sheet.href = 'market.css';
-document.head.append(sheet);
 const cm = () => window.cm;
 const api = (path, options) => cm().api(path, options);
 const go = route => cm().go(route);

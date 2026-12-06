@@ -1,5 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+*.sqlite3-*
+staticfiles/
 node_modules/
 dist/
 datos-locales/
 .env
 .env.*
+.vercel/
+supabase/.temp/

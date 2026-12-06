@@ -1,0 +1,22 @@
+{% load static %}
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b3f">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Community Match · Inteligencia territorial</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <link rel="stylesheet" href="{% static 'market.css' %}">
+  <script defer src="{% static 'modules.js' %}"></script>
+  <script defer src="{% static 'market.js' %}"></script>
+  <script defer src="{% static 'app.js' %}"></script>
+</head>
+<body data-cover="{% static 'mapa.webp' %}">
+  <a class="skip" href="#view">Saltar al contenido</a>
+  <header id="header"></header>
+  <div id="shell"><aside id="side"></aside><main id="view" tabindex="-1"></main></div>
+  <footer id="footer"></footer>
+</body>
+</html>

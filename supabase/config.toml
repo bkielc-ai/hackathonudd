@@ -1,4 +1,1 @@
 project_id = "keapivwxizdisdhipdyk"
-
-[functions.community-match-api]
-verify_jwt = false
